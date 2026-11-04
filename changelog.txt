@@ -1,3 +1,21 @@
+commit 35cf68e3a50af185c138802f287d737eddb32952
+Author: Swathi G Bhat <s-bhat2@ti.com>
+Date:   Wed Nov 4 13:49:47 2026 +0530
+
+    all: Icu: Fixing example tresos build issues
+    
+    Fixes: MCAL-35550
+    
+    Signed-off-by: Swathi G Bhat
+
+ .../Icu_Demo_Cfg/soc/am263/r5f0_0/include/Icu_Cfg.h        | 14 ++++++++++++++
+ .../Icu_Demo_Cfg/soc/am263/r5f0_0/src/Icu_Cfg.c            |  8 +++++++-
+ .../Icu_Demo_Cfg/soc/am263/r5f0_0/src/Icu_PBcfg.c          |  8 +++++++-
+ .../Icu_Demo_Cfg/soc/am263px/r5f0_0/include/Icu_Cfg.h      | 14 ++++++++++++++
+ .../Icu_Demo_Cfg/soc/am263px/r5f0_0/src/Icu_Cfg.c          |  8 +++++++-
+ .../Icu_Demo_Cfg/soc/am263px/r5f0_0/src/Icu_PBcfg.c        |  8 +++++++-
+ 6 files changed, 56 insertions(+), 4 deletions(-)
+
 commit 9a377adf9b68dbca02fa7005b1b8710cb918c60c
 Author: Rajesh Chinnasamy <rajesh.chinnasamy@ti.com>
 Date:   Tue Oct 27 14:56:23 2026 +0530
