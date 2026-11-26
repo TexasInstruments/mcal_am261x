@@ -16,7 +16,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| can   | 9558    | 1    | 8008    |
+| can   | 9482    | 1    | 8000    |
  
 ### CMPSS
 
@@ -40,7 +40,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| epwm   | 15325    | 7    | 15432    |
+| epwm   | 15333    | 7    | 15432    |
  
 ### ETH
 
@@ -126,7 +126,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| spi   | 6642    | 1    | 2620    |
+| spi   | 6656    | 1    | 2620    |
  
 ### UART
 
