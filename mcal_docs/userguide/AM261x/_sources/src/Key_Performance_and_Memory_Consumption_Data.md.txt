@@ -16,7 +16,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| can   | 9494    | 1    | 8000    |
+| can   | 9690    | 1    | 8000    |
  
 ### CMPSS
 
