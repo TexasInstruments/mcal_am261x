@@ -124,7 +124,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#portconfigset">4.20.9.1. PortConfigSet</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#portgeneral">4.20.9.2. PortGeneral</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#portdemeventparameterrefs">4.20.9.3. PortDemEventParameterRefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#steps-to-configure-port-module">4.20.9.4. Steps To Configure Port Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#port-plugins">4.20.9.4. Port Plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#steps-to-configure-port-module">4.20.9.5. Steps To Configure Port Module</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#examples">4.20.10. Examples</a><ul>
@@ -2410,8 +2411,31 @@ configuration have to match the appropriate function prototype signatures, descr
 <p>To use the GPIO interrupt feature, user should configure the required GPIO channels in <strong>PortDioConfig</strong> container.</p>
 </div>
 </section>
+<section id="port-plugins">
+<h3><span class="section-number">4.20.9.4. </span>Port Plugins<a class="headerlink" href="#port-plugins" title="Link to this heading"></a></h3>
+<p>AM261x Port has three different package plugins.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ZCZ Package (default)</p></td>
+<td><p>Port_TI_AM261x_ZCZ</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZNC Package</p></td>
+<td><p>Port_TI_AM261x_ZNC</p></td>
+</tr>
+<tr class="row-even"><td><p>ZEJ Package</p></td>
+<td><p>Port_TI_AM261x_ZEJ</p></td>
+</tr>
+</tbody>
+</table>
+<p>User should load only one package plugin in EB Tresos at a given point of time to successfully generate the output.</p>
+</section>
 <section id="steps-to-configure-port-module">
-<h3><span class="section-number">4.20.9.4. </span>Steps To Configure Port Module<a class="headerlink" href="#steps-to-configure-port-module" title="Link to this heading"></a></h3>
+<h3><span class="section-number">4.20.9.5. </span>Steps To Configure Port Module<a class="headerlink" href="#steps-to-configure-port-module" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
 <li><p>Open EB Tresos configurator tool and Select the Config Variant ( Precompile/Post-Build) and Device Variant ( Pin Package ) parameters</p></li>
 <li><p>Go to Port Container tab and create a new container</p></li>
@@ -2454,8 +2478,20 @@ configuration have to match the appropriate function prototype signatures, descr
 <section id="steps-to-build-and-run-example">
 <h4><span class="section-number">4.20.10.3.1. </span>Steps to build and run example<a class="headerlink" href="#steps-to-build-and-run-example" title="Link to this heading"></a></h4>
 <p>PORT example application demonstrating the MCAL PORT driver features is in folder <em>&lt;MCAL_ROOT&gt;/examples/Port</em>.</p>
-<p>This application can be built from the root folder by giving <em>gmake –s port_app PLATFORM=am261</em>.</p>
+<p>This application can be built from the root folder by giving <em>gmake –s port_app PLATFORM=am261</em>. This builds the ZCZ package (default).</p>
+<p>For the ZNC package, give <em>gmake –s port_app_znc PLATFORM=am261 PACKAGE=ZNC</em>. This builds the ZNC example and defines <em>-DAM261X_ZNC_PACKAGE</em>.</p>
+<p>For the ZEJ package, give <em>gmake –s port_app_zej PLATFORM=am261 PACKAGE=ZEJ</em>. This builds the ZEJ example and defines <em>-DAM261X_ZEJ_PACKAGE</em>.</p>
 <p>Once the build is completed we get a binary file, which is loaded in our controller and executed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The example uses GPIO96 (GPIO_PIN_NUMBER 96). Its ball depends on the package:</p>
+<ul class="simple">
+<li><p>ZCZ package: PIN_J17</p></li>
+<li><p>ZNC package: PIN_L17</p></li>
+<li><p>ZEJ package: PIN_J14</p></li>
+</ul>
+<p>GPIO_PIN_ID in PortApp_Startup.h is selected automatically from the package define (181 for ZCZ, 235 for ZNC). Do not change it by hand.</p>
+</div>
 </section>
 <section id="configuration-used-to-test-this-example">
 <h4><span class="section-number">4.20.10.3.2. </span>Configuration used to test this example<a class="headerlink" href="#configuration-used-to-test-this-example" title="Link to this heading"></a></h4>

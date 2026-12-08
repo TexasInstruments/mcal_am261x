@@ -988,6 +988,18 @@ Module wide configuration parameters of the PORT driver.
 
 ```
 
+#### Port Plugins
+
+AM261x Port has three different package plugins.
+
+| | |
+|----|----|
+| ZCZ Package (default) | Port_TI_AM261x_ZCZ |
+| ZNC Package | Port_TI_AM261x_ZNC |
+| ZEJ Package | Port_TI_AM261x_ZEJ |
+
+User should load only one package plugin in EB Tresos at a given point of time to successfully generate the output.
+
 #### Steps To Configure Port Module
 
 1. Open EB Tresos configurator tool and Select the Config Variant ( Precompile/Post-Build) and Device Variant ( Pin Package ) parameters
@@ -1026,9 +1038,23 @@ PORT module is tested using CC board (PROC111E2).
 
 PORT example application demonstrating the MCAL PORT driver features is in folder *<MCAL_ROOT>/examples/Port*.
 
-This application can be built from the root folder by giving *gmake –s port_app PLATFORM=am261*.
+This application can be built from the root folder by giving *gmake –s port_app PLATFORM=am261*. This builds the ZCZ package (default).
+
+For the ZNC package, give *gmake –s port_app_znc PLATFORM=am261 PACKAGE=ZNC*. This builds the ZNC example and defines *-DAM261X_ZNC_PACKAGE*.
+
+For the ZEJ package, give *gmake –s port_app_zej PLATFORM=am261 PACKAGE=ZEJ*. This builds the ZEJ example and defines *-DAM261X_ZEJ_PACKAGE*.
 
 Once the build is completed we get a binary file, which is loaded in our controller and executed.
+
+```{Note}
+The example uses GPIO96 (GPIO_PIN_NUMBER 96). Its ball depends on the package:
+
+- ZCZ package: PIN_J17
+- ZNC package: PIN_L17
+- ZEJ package: PIN_J14
+
+GPIO_PIN_ID in PortApp_Startup.h is selected automatically from the package define (181 for ZCZ, 235 for ZNC). Do not change it by hand.
+```
 
 ##### Configuration used to test this example
 

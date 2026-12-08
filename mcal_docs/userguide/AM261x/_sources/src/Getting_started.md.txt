@@ -450,6 +450,18 @@ The possible values are as below
 
 If no value is mentioned explicitly, it will take the default value as am263.
 
+### Build Package
+
+Below packages are available for AM261x:
+
+- ZCZ (default)
+- ZNC
+- ZEJ
+
+To build an application for the ZNC package, use **gmake -s <app_name> PLATFORM=am261 PACKAGE=ZNC**. If PACKAGE is not set, the ZCZ package is built.
+
+ZNC builds define **-DAM261X_ZNC_PACKAGE**. ZEJ builds define **-DAM261X_ZEJ_PACKAGE**. ZCZ builds define no package macro.
+
 ### Build Profiles
 
 MCAL package can be built in two profiles:

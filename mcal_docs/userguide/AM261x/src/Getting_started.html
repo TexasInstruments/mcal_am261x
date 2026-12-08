@@ -104,12 +104,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#am26x-mcal-make-architecture">3.11.1. AM26x MCAL Make Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#build-steps">3.11.2. Build Steps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#build-platform">3.11.3. Build Platform</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#build-profiles">3.11.4. Build Profiles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#multicore-elf-image-format">3.11.5. Multicore ELF Image Format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#code-composer-studio-ccs">3.11.6. Code Composer Studio (CCS)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#importing-projects-into-ccs">3.11.6.1. Importing projects into CCS</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#loading-generated-executable-file-using-ccs">3.11.6.2. Loading generated executable file using CCS</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#building-and-debugging-projects-in-ccs">3.11.6.3. Building and Debugging projects in CCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-package">3.11.4. Build Package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-profiles">3.11.5. Build Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multicore-elf-image-format">3.11.6. Multicore ELF Image Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-composer-studio-ccs">3.11.7. Code Composer Studio (CCS)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#importing-projects-into-ccs">3.11.7.1. Importing projects into CCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#loading-generated-executable-file-using-ccs">3.11.7.2. Loading generated executable file using CCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-and-debugging-projects-in-ccs">3.11.7.3. Building and Debugging projects in CCS</a></li>
 </ul>
 </li>
 </ul>
@@ -314,6 +315,12 @@ linker</p></td>
 </tr>
 <tr class="row-even"><td><p>-DAM261X_PLATFORM</p></td>
 <td><p>Identifies the target hardware platform as a TI AM261x.</p></td>
+</tr>
+<tr class="row-odd"><td><p>-DAM261X_ZNC_PACKAGE</p></td>
+<td><p>Defined only when PACKAGE=ZNC. Not defined for the default ZCZ package.</p></td>
+</tr>
+<tr class="row-even"><td><p>-DAM261X_ZEJ_PACKAGE</p></td>
+<td><p>Defined only when PACKAGE=ZEJ. Not defined for the default ZCZ package.</p></td>
 </tr>
 </tbody>
 </table>
@@ -760,8 +767,19 @@ The possible values are as below</p>
 </ul>
 <p>If no value is mentioned explicitly, it will take the default value as am263.</p>
 </section>
+<section id="build-package">
+<h3><span class="section-number">3.11.4. </span>Build Package<a class="headerlink" href="#build-package" title="Link to this heading"></a></h3>
+<p>Below packages are available for AM261x:</p>
+<ul class="simple">
+<li><p>ZCZ (default)</p></li>
+<li><p>ZNC</p></li>
+<li><p>ZEJ</p></li>
+</ul>
+<p>To build an application for the ZNC package, use <strong>gmake -s &lt;app_name&gt; PLATFORM=am261 PACKAGE=ZNC</strong>. If PACKAGE is not set, the ZCZ package is built.</p>
+<p>ZNC builds define <strong>-DAM261X_ZNC_PACKAGE</strong>. ZEJ builds define <strong>-DAM261X_ZEJ_PACKAGE</strong>. ZCZ builds define no package macro.</p>
+</section>
 <section id="build-profiles">
-<h3><span class="section-number">3.11.4. </span>Build Profiles<a class="headerlink" href="#build-profiles" title="Link to this heading"></a></h3>
+<h3><span class="section-number">3.11.5. </span>Build Profiles<a class="headerlink" href="#build-profiles" title="Link to this heading"></a></h3>
 <p>MCAL package can be built in two profiles:</p>
 <ul class="simple">
 <li><p>Release Profile</p></li>
@@ -780,7 +798,7 @@ The possible values are as below</p>
 <p>Similarly, PROFILE can be set in all the above build commands.</p>
 </section>
 <section id="multicore-elf-image-format">
-<h3><span class="section-number">3.11.5. </span>Multicore ELF Image Format<a class="headerlink" href="#multicore-elf-image-format" title="Link to this heading"></a></h3>
+<h3><span class="section-number">3.11.6. </span>Multicore ELF Image Format<a class="headerlink" href="#multicore-elf-image-format" title="Link to this heading"></a></h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>By default, MCELF is OFF.  User can enable it with the macro MCELF_ENABLE (yes/no) as yes.</p>
@@ -792,9 +810,9 @@ For more information on ELF format please refer: <a class="reference external" h
 For more information on MCELF image format please refer: <a class="reference external" href="https://software-dl.ti.com/mcu-plus-sdk/esd/AM261X/latest/exports/docs/api_guide_am261x/MCELF_LANDING.html">AM261x MCU SDK: Understanding Multicore ELF image format</a></p>
 </section>
 <section id="code-composer-studio-ccs">
-<h3><span class="section-number">3.11.6. </span>Code Composer Studio (CCS)<a class="headerlink" href="#code-composer-studio-ccs" title="Link to this heading"></a></h3>
+<h3><span class="section-number">3.11.7. </span>Code Composer Studio (CCS)<a class="headerlink" href="#code-composer-studio-ccs" title="Link to this heading"></a></h3>
 <section id="importing-projects-into-ccs">
-<h4><span class="section-number">3.11.6.1. </span>Importing projects into CCS<a class="headerlink" href="#importing-projects-into-ccs" title="Link to this heading"></a></h4>
+<h4><span class="section-number">3.11.7.1. </span>Importing projects into CCS<a class="headerlink" href="#importing-projects-into-ccs" title="Link to this heading"></a></h4>
 <p>📦AM261x<br />
 ┣ 📂build<br />
 ┣ 📂mcal<br />
@@ -845,7 +863,7 @@ For more information on MCELF image format please refer: <a class="reference ext
 </ol>
 </section>
 <section id="loading-generated-executable-file-using-ccs">
-<h4><span class="section-number">3.11.6.2. </span>Loading generated executable file using CCS<a class="headerlink" href="#loading-generated-executable-file-using-ccs" title="Link to this heading"></a></h4>
+<h4><span class="section-number">3.11.7.2. </span>Loading generated executable file using CCS<a class="headerlink" href="#loading-generated-executable-file-using-ccs" title="Link to this heading"></a></h4>
 <ol class="arabic">
 <li><p>Import any example project to CCS, right click on the xer5f file and select ‘Debug as Code Composer Debug Session’.</p>
 <figure class="align-center" id="id12">
@@ -887,7 +905,7 @@ For more information on MCELF image format please refer: <a class="reference ext
 </div>
 </section>
 <section id="building-and-debugging-projects-in-ccs">
-<h4><span class="section-number">3.11.6.3. </span>Building and Debugging projects in CCS<a class="headerlink" href="#building-and-debugging-projects-in-ccs" title="Link to this heading"></a></h4>
+<h4><span class="section-number">3.11.7.3. </span>Building and Debugging projects in CCS<a class="headerlink" href="#building-and-debugging-projects-in-ccs" title="Link to this heading"></a></h4>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For information on how to build and debug any project in CCS <a class="reference external" href="https://software-dl.ti.com/ccs/esd/documents/users_guide_ccs/index_project-management.html">refer documentation</a>.</p>
