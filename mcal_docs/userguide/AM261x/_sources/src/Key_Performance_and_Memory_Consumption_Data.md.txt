@@ -34,7 +34,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| dma   | 4802    | 16766    | 528    |
+| dma   | 4802    | 382    | 16912    |
  
 ### EPWM
 
