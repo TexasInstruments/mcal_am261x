@@ -14374,7 +14374,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| port   | 3124    | 1    | 176    |
+| port   | 3122    | 1    | 176    |
      
 ### PWM
 
